@@ -14,7 +14,7 @@ export default defineConfig({
   format: ['esm', 'cjs'],
   platform: 'node',
   target: 'node22',
-  dts: true,
+  dts: { generator: 'tsc' },
   sourcemap: true,
   clean: true,
   fixedExtension: true,
