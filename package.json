@@ -1,6 +1,6 @@
 {
   "name": "ai-gatekeeper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Protect Node.js web apps against automated bots, AI scrapers, headless browsers, and exploit scanners — enabled from one place at application initialization.",
   "license": "MIT",
   "author": "ai-gatekeeper contributors",
@@ -21,9 +21,10 @@
   "type": "module",
   "sideEffects": false,
   "bin": {
-    "gatekeeper": "./dist/cli.cjs"
+    "gatekeeper": "./bin/gatekeeper.js"
   },
   "files": [
+    "bin",
     "dist",
     "LICENSE",
     "README.md",
@@ -118,25 +119,11 @@
     "doctor": "node dist/cli.mjs doctor",
     "prepublishOnly": "npm run build && npm test"
   },
-  "peerDependencies": {
+  "gatekeeperAdapters": {
     "express": ">=4 <6",
     "fastify": "^5",
     "koa": "^2 || ^3",
     "next": ">=16.2.11"
-  },
-  "peerDependenciesMeta": {
-    "express": {
-      "optional": true
-    },
-    "fastify": {
-      "optional": true
-    },
-    "koa": {
-      "optional": true
-    },
-    "next": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

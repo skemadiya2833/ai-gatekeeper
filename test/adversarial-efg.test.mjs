@@ -335,12 +335,11 @@ describe('G: framework level', () => {
         'utf8',
       ),
     )
-    const nextPeer = pkg.peerDependencies?.next ?? ''
+    const nextPeer = pkg.gatekeeperAdapters?.next ?? ''
     assert.ok(
       /16\.2\.11|>=\s*16\.2\.11|^16/.test(nextPeer) || nextPeer.includes('16'),
-      `G1 next peer too low: ${nextPeer}`,
+      `G1 next adapter floor too low: ${nextPeer}`,
     )
-    // Prefer explicit floor
     assert.ok(
       nextPeer.includes('16.2.11') || nextPeer.includes('>=16.2.11'),
       `G1 require next >= 16.2.11, got ${nextPeer}`,

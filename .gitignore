@@ -1,16 +1,20 @@
+# dependencies & build
 node_modules/
 dist/
 coverage/
-*.log
-.DS_Store
 *.tgz
-.temp/
-.tmp/
-logs/
-.gatekeeper-logs/
-.tools/
+
+# local / secrets
 .env
 .env.*
 !.env.example
-CHANGELOG.md
+*.log
+logs/
+.gatekeeper-logs/
+.tools/
+.temp/
+.tmp/
+.DS_Store
+
+# optional local publish checklist (not required for consumers)
 GITHUB_AND_NPM.md

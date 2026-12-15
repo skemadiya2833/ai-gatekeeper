@@ -16,7 +16,9 @@ This package reduces automated abuse. It is **not** unbreakable, does **not** re
 npm install ai-gatekeeper
 ```
 
-Runtime: Node.js `^22.24.0 || ^24.24.0 || >=26.15.0` (December 2026 security floors). Build with `tsdown` on Node `^22.18 || ^24.11 || >=26`. Use `.nvmrc` (`24.24.0`).
+**Zero runtime dependencies.** Framework adapters (`express` / `koa` / `fastify` / `next`) are optional and provided by your app — they are not declared as package peers so this package stays a clean zero-deps install for supply-chain scanners.
+
+Runtime: Node.js `^22.24.0 || ^24.24.0 || >=26.15.0` (December 2026 security floors). Build with `tsdown` on Node `^22.18 || ^24.11 || >=26`. Use `.nvmrc` (`24.24.0`). Recommended adapter floors: Express `>=4 <6`, Koa `^2 || ^3`, Fastify `^5`, Next.js `>=16.2.11`.
 
 ## Quick start — run `monitor` first
 
