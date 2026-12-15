@@ -1,0 +1,164 @@
+{
+  "name": "ai-gatekeeper",
+  "version": "1.0.0",
+  "description": "Protect Node.js web apps against automated bots, AI scrapers, headless browsers, and exploit scanners — enabled from one place at application initialization.",
+  "license": "MIT",
+  "author": "ai-gatekeeper contributors",
+  "keywords": [
+    "bot-protection",
+    "scraping",
+    "rate-limit",
+    "proof-of-work",
+    "express",
+    "koa",
+    "fastify",
+    "nextjs",
+    "security"
+  ],
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || >=26.15.0"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "bin": {
+    "gatekeeper": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./express": {
+      "import": {
+        "types": "./dist/express.d.mts",
+        "default": "./dist/express.mjs"
+      },
+      "require": {
+        "types": "./dist/express.d.cts",
+        "default": "./dist/express.cjs"
+      }
+    },
+    "./koa": {
+      "import": {
+        "types": "./dist/koa.d.mts",
+        "default": "./dist/koa.mjs"
+      },
+      "require": {
+        "types": "./dist/koa.d.cts",
+        "default": "./dist/koa.cjs"
+      }
+    },
+    "./fastify": {
+      "import": {
+        "types": "./dist/fastify.d.mts",
+        "default": "./dist/fastify.mjs"
+      },
+      "require": {
+        "types": "./dist/fastify.d.cts",
+        "default": "./dist/fastify.cjs"
+      }
+    },
+    "./next": {
+      "import": {
+        "types": "./dist/next.d.mts",
+        "default": "./dist/next.mjs"
+      },
+      "require": {
+        "types": "./dist/next.d.cts",
+        "default": "./dist/next.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node.d.mts",
+        "default": "./dist/node.mjs"
+      },
+      "require": {
+        "types": "./dist/node.d.cts",
+        "default": "./dist/node.cjs"
+      }
+    },
+    "./payments": {
+      "import": {
+        "types": "./dist/payments.d.mts",
+        "default": "./dist/payments.mjs"
+      },
+      "require": {
+        "types": "./dist/payments.d.cts",
+        "default": "./dist/payments.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "npm run build && node scripts/run-tests.mjs",
+    "bench": "npm run build && node benchmarks/bench-paths.mjs",
+    "bench:legacy": "npm run build && node benchmarks/bench.mjs",
+    "pack:check": "npm run build && node scripts/pack-import-check.mjs",
+    "typecheck:consumers": "npm run build && node scripts/typecheck-consumers.mjs",
+    "attack:demo": "npm run build && node scripts/attack-demo.mjs",
+    "spotcheck": "npm run build && node scripts/spotcheck-curl.mjs",
+    "example": "npm run build && node scripts/example-app.mjs",
+    "doctor": "node dist/cli.mjs doctor",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "peerDependencies": {
+    "express": ">=4 <6",
+    "fastify": "^5",
+    "koa": "^2 || ^3",
+    "next": ">=16.2.11"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    },
+    "koa": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/koa": "^3.0.6",
+    "@types/node": "^24.10.1",
+    "express": "^5.1.0",
+    "fastify": "^5.12.9",
+    "koa": "^3.0.1",
+    "stripe": "^17.7.0",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/example/ai-gatekeeper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/example/ai-gatekeeper/issues"
+  },
+  "homepage": "https://github.com/example/ai-gatekeeper#readme"
+}

@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['22.24.0', '24.24.0', '26.15.0']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Assert Node patch floor
+        shell: bash
+        run: |
+          node -e "const v=process.versions.node.split('.').map(Number); const need={22:[22,24,0],24:[24,24,0],26:[26,15,0]}[v[0]]; if(!need) throw new Error('unsupported major '+v); const ok=v[0]>need[0]||(v[0]===need[0]&&(v[1]>need[1]||(v[1]===need[1]&&v[2]>=need[2]))); if(!ok) { console.error('Node',process.version,'below',need.join('.')); process.exit(1) }; console.log('ok',process.version)"
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Test
+        run: npm test
+      - name: Pack import check
+        run: npm run pack:check
+      - name: Typecheck consumers
+        run: npm run typecheck:consumers
+      - name: Benchmark
+        run: npm run bench
+      - name: Attack demo
+        run: npm run attack:demo

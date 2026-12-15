@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+*.tgz
+.temp/
+.tmp/
+logs/
+.gatekeeper-logs/
+.tools/
+.env
+.env.*
+!.env.example
