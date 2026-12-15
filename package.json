@@ -155,10 +155,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/example/ai-gatekeeper.git"
+    "url": "git+https://github.com/skemadiya2833/ai-gatekeeper.git"
   },
   "bugs": {
-    "url": "https://github.com/example/ai-gatekeeper/issues"
+    "url": "https://github.com/skemadiya2833/ai-gatekeeper/issues"
   },
-  "homepage": "https://github.com/example/ai-gatekeeper#readme"
+  "homepage": "https://github.com/skemadiya2833/ai-gatekeeper#readme"
 }
